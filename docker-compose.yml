@@ -1,0 +1,15 @@
+services:
+  samvaad:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: samvaad-app
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DEMO_ENABLED=true
+      - API_KEY=${API_KEY:-demo_key_for_testing}
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    restart: unless-stopped

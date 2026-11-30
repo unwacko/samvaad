@@ -1,6 +1,14 @@
 const Anthropic = require('@anthropic-ai/sdk');
 
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+let anthropicClient = null;
+function getAnthropicClient() {
+  if (!anthropicClient) {
+    anthropicClient = new Anthropic({
+      apiKey: process.env.ANTHROPIC_API_KEY || 'placeholder_key_not_set',
+    });
+  }
+  return anthropicClient;
+}
 
 const SYSTEM_PROMPT = `You are an intent extraction engine for Samvaad, a voice interface SDK.
 Your only job is to map a spoken transcript to the closest intent in the provided schema.
@@ -57,11 +65,15 @@ function safeParseJson(text) {
 }
 
 async function extractIntent(transcript, schema, language) {
+  if (!process.env.ANTHROPIC_API_KEY) {
+    throw new Error('Key not set: ANTHROPIC_API_KEY is not set');
+  }
   const today = new Date().toISOString().split('T')[0];
   const system = SYSTEM_PROMPT.replace('{TODAY}', today);
 
   const userMessage = `Schema:\n${JSON.stringify(schema, null, 2)}\n\nTranscript:\n"${transcript}"\n\nLanguage: ${language}`;
 
+  const client = getAnthropicClient();
   const response = await client.messages.create({
     model: 'claude-haiku-4-5',
     max_tokens: 500,

@@ -95,6 +95,19 @@ VoiceSDK.onLoading(state => { /* 'recording' | 'processing' */ })
 | `API_ERROR` | API returned 4xx/5xx |
 | `INVALID_CONFIG` | `init()` not called or invalid config |
 
+## Docker Quick Start (One-Command Run)
+
+Start the app with Docker Compose:
+
+```bash
+docker compose up --build
+```
+
+Then open `http://localhost:3000` in your browser.
+- **Port:** Exposed on `3000:3000`.
+- **Zero keys required to boot:** The application boots cleanly and displays the main screen without requiring any `.env` file or API keys. If keys are missing, the UI gracefully displays a "Key not set" indicator and provides interactive sample intents to test intent extraction.
+- **Environment variables:** See `.env.example` for optional customization (`SARVAM_API_KEY`, `ANTHROPIC_API_KEY`, `API_KEY`).
+
 ## Live demo (web)
 
 `server/` is the Samvaad API (Sarvam speech-to-text + Claude intent extraction) plus a web demo in `server/public/` that uses this SDK. The server serves the demo at `/` and exposes `/demo/process`, which adds `API_KEY` on the server so no key reaches the browser. The same rate limits and daily cap apply. Set `DEMO_ENABLED=false` to turn it off.

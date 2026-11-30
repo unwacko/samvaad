@@ -20,6 +20,9 @@ function mapLanguage(language) {
 const log = (...args) => console.log(`[${new Date().toTimeString().slice(0, 8)}]`, ...args);
 
 async function transcribeAudio(wavFilePath, language, hints) {
+  if (!process.env.SARVAM_API_KEY) {
+    throw new Error('Key not set: SARVAM_API_KEY is not set');
+  }
   const form = new FormData();
   form.append('file', fs.createReadStream(wavFilePath), {
     filename: 'audio.wav',
