@@ -9,7 +9,8 @@
     "./native": "./src/VoiceButton.native.js"
   },
   "scripts": {
-    "test": "echo \"no tests yet\""
+    "test": "echo \"no tests yet\"",
+    "build:demo": "esbuild src/index.js --bundle --format=iife --global-name=Samvaad --platform=browser --external:react --external:react-native --external:expo-av --outfile=server/public/samvaad.js"
   },
   "peerDependencies": {
     "react": ">=16.0.0",

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: samvaad
+    runtime: docker
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: API_KEY
+        generateValue: true
+      - key: DAILY_REQUEST_CAP
+        value: "300"
+      - key: RATE_LIMIT_PER_MIN
+        value: "10"

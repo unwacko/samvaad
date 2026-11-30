@@ -94,3 +94,18 @@ VoiceSDK.onLoading(state => { /* 'recording' | 'processing' */ })
 | `TIMEOUT` | Request exceeded timeout |
 | `API_ERROR` | API returned 4xx/5xx |
 | `INVALID_CONFIG` | `init()` not called or invalid config |
+
+## Live demo (web)
+
+`server/` is the Samvaad API (Sarvam speech-to-text + Claude intent extraction) plus a web demo in `server/public/` that uses this SDK. The server serves the demo at `/` and exposes `/demo/process`, which adds `API_KEY` on the server so no key reaches the browser. The same rate limits and daily cap apply. Set `DEMO_ENABLED=false` to turn it off.
+
+Run locally (needs ffmpeg):
+
+```bash
+cd server && cp .env.example .env   # fill SARVAM_API_KEY, ANTHROPIC_API_KEY, API_KEY
+npm install && npm start            # open http://localhost:3000
+```
+
+Deploy: on Render, New → Blueprint → pick this repo. `render.yaml` builds `server/` with Docker; enter `SARVAM_API_KEY` and `ANTHROPIC_API_KEY` when asked. No keys are stored in git.
+
+Rebuild the browser bundle after changing `src/`: `npx esbuild` via `npm run build:demo` (needs `npm i -D esbuild`).
