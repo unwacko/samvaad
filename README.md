@@ -195,4 +195,4 @@ docker-compose.yml     One-command local run          render.yaml   One-click Re
 
 ---
 
-Built by team **Naturally Dumb** for the Wispr Flow × Scaler *Build for Bharat* hackathon.
+Built by team **Nice Guys** for the Wispr Flow × Scaler *Build for Bharat* hackathon.
